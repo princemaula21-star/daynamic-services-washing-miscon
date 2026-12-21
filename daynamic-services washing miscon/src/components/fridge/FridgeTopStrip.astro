@@ -1,0 +1,62 @@
+---
+const strips = [
+  '30-Day Labor Warranty on All Fridge Services',
+  'Fastest 60-90 Min Doorstep Visit in Bangalore',
+  'Transparent Fixed Pricing — No Hidden Charges',
+  '100% Genuine Spare Parts & Gas Refill Support'
+];
+---
+
+<div class="top-strip">
+  <div class="strip-inner">
+    <span class="shield">✓</span>
+    <span id="fridgeStripText">{strips[0]}</span>
+  </div>
+</div>
+
+<script>
+  const strips = [
+    '30-Day Labor Warranty on All Fridge Services',
+    'Fastest 60-90 Min Doorstep Visit in Bangalore',
+    'Transparent Fixed Pricing — No Hidden Charges',
+    '100% Genuine Spare Parts & Gas Refill Support'
+  ];
+  let i = 0;
+  const el = document.getElementById('fridgeStripText');
+  if (el) {
+    setInterval(() => {
+      i = (i + 1) % strips.length;
+      el.textContent = strips[i];
+    }, 3200);
+  }
+</script>
+
+<style>
+  .top-strip {
+    background: var(--blue-dark);
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 8px 12px;
+    text-align: center;
+  }
+  .strip-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .shield {
+    display: inline-grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid #ffffff;
+    font-size: 10px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+</style>

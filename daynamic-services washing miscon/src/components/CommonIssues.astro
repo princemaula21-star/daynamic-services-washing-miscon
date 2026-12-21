@@ -1,0 +1,121 @@
+---
+const phoneTel = '+919591895588';
+const issues = [
+  { title: 'Washing machine not turning on, dead display, or power failure', fix: 'Fixed in 45–60 mins' },
+  { title: 'Error codes & continuous beeping (E1, E2, UE, dE, F5, 4E, etc.)', fix: 'Fixed in 45–60 mins' },
+  { title: 'Water leaking from bottom casing, inlet hose, or door seal', fix: 'Fixed in 45–60 mins' },
+  { title: 'Water not draining or stuck drainage pump failure', fix: 'Fixed in 45–60 mins' },
+  { title: 'Drum not spinning, loud noise, or heavy vibration during spin', fix: 'Fixed in 60 mins' },
+  { title: 'Front-load door lock jammed or lid switch not responding', fix: 'Fixed in 45–60 mins' },
+  { title: 'Water not filling or extremely slow inlet flow', fix: 'Fixed in 45 mins' },
+  { title: 'Cycle stops mid-way or control panel becomes unresponsive', fix: 'Fixed in 60 mins' },
+  { title: 'Clothes not cleaning properly, foul smell, or detergent residue', fix: 'Fixed in 60 mins' },
+  { title: 'Excessive foam, unbalanced load, or motor overheating issue', fix: 'Fixed in 45–60 mins' }
+];
+---
+
+<section id="issues" class="issues-section">
+  <div class="container">
+    <h2 class="section-title">Common Washing Machine Issues We Resolve</h2>
+    <p class="section-subtitle">
+      Notice unusual beeping, low water flow, error codes, or loud noise on your washing machine? Our mobile service technicians carry exact replacement spares and diagnostic tools.
+    </p>
+
+    <div class="call-wrap">
+      <a href={`tel:${phoneTel}`} class="call-tech-btn">
+        📞 Call Technician Now
+      </a>
+    </div>
+
+    <div class="issues-list">
+      {issues.map((item) => (
+        <div class="issue-card">
+          <span class="issue-alert">!</span>
+          <div class="issue-content">
+            <strong>{item.title}</strong>
+            <span class="issue-fix">✓ {item.fix}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .issues-section {
+    padding: 30px 0;
+    background: #ffffff;
+  }
+  .call-wrap {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 20px;
+  }
+  .call-tech-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--blue-dark);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 12px 22px;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(22, 58, 134, 0.25);
+  }
+  .issues-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .issue-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 12px;
+  }
+  .issue-alert {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #fee2e2;
+    color: #dc2626;
+    font-weight: 800;
+    font-size: 16px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .issue-content strong {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.35;
+    margin-bottom: 5px;
+  }
+  .issue-fix {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--green);
+  }
+
+  /* Laptop: 2 columns */
+  @media (min-width: 1024px) {
+    .issues-section { padding: 46px 0; }
+    .issues-list {
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .call-wrap { justify-content: center; margin-bottom: 28px; }
+    .call-tech-btn { font-size: 16px; padding: 14px 28px; }
+    .issue-card { padding: 18px 16px; }
+    .issue-content strong { font-size: 15.5px; }
+    .issue-fix { font-size: 13.5px; }
+  }
+</style>

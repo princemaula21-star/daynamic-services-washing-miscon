@@ -1,0 +1,116 @@
+---
+const faqs = [
+  {
+    q: 'Do you provide doorstep AC repair and deep service in Bangalore within 60–90 minutes?',
+    a: 'Yes. Our AC technicians are strategically placed across Bangalore (Whitefield, Koramangala, HSR, Indiranagar, Electronic City, etc.) to reach your doorstep in 60–90 minutes.'
+  },
+  {
+    q: 'Which AC brands and models do you service?',
+    a: 'We service Split, Window, Cassette, Tower, and Inverter ACs of all major brands including Daikin, Voltas, LG, Samsung, Blue Star, Hitachi, Carrier, O General, Panasonic, Whirlpool, and more.'
+  },
+  {
+    q: 'What is included in AC Deep Jet Service, and how often should I do it?',
+    a: 'Deep Jet Service includes high-pressure wet cleaning of indoor coils, blower, filters, drain tray, and outdoor condenser unit. We recommend it every 6–12 months to maintain cooling and lower power bills.'
+  },
+  {
+    q: 'How do you check for gas leakage, and what is the gas refill cost?',
+    a: 'Technicians perform pressure testing and leak detection before refilling. Final gas refill cost depends on AC tonnage, gas type (R32/R410A/R22), and leak repair needed — all shared upfront before work starts.'
+  },
+  {
+    q: 'Do you use genuine spare parts, and do parts come with a warranty?',
+    a: 'Yes, we use 100% genuine compatible/OEM-grade spares (PCB, fan motor, capacitor, remote, etc.) with proper invoice. Parts carry supplier/manufacturer warranty, and labor carries a 30-day warranty.'
+  },
+  {
+    q: 'What is covered under the 30-Day Labor Warranty?',
+    a: 'If the same repaired fault recurs within 30 days due to workmanship, our technician revisits and rectifies it at zero extra labor charge.'
+  },
+  {
+    q: 'Can you fix PCB, inverter board, or compressor issues the same day?',
+    a: 'Most repairs are completed on the same visit. For specialized parts (inverter PCB, compressor, gas charge), we carry high-demand stock in our mobile service vans.'
+  },
+  {
+    q: 'Do you offer AC AMC (Annual Maintenance Contract) plans?',
+    a: 'Yes. We provide flexible 1-year, 2-year, and 3-year AMC plans covering 2–4 preventive deep jet services per year, priority technician visits, and discounted spare replacement.'
+  },
+  {
+    q: 'Do you handle AC installation, shifting, and uninstallation?',
+    a: 'Absolutely. We handle indoor/outdoor mounting, copper pipe routing, vacuuming, drain pipe fitting, electrical safety check, and post-install cooling demo.'
+  },
+  {
+    q: 'How can I book an AC service with Daynamic Services?',
+    a: 'Simply fill the “Book AC Service Now” form on this page, or tap the WhatsApp / Call Now button. Our support team confirms your slot instantly.'
+  }
+];
+---
+
+<section id="ac-faq" class="faq-section">
+  <div class="container">
+    <h2 class="section-title">AC Service FAQs</h2>
+    <p class="section-subtitle">
+      Frequently asked questions regarding AC repair visits, deep jet cleaning, gas refill, warranties, and AMC.
+    </p>
+
+    <div class="faq-list">
+      {faqs.map((item, idx) => (
+        <details class="faq-item" open={idx === 0}>
+          <summary>
+            <span>{item.q}</span>
+            <span class="chev">⌄</span>
+          </summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-section { padding: 30px 0; background: #ffffff; }
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .faq-item {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 4px 14px;
+  }
+  .faq-item summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    cursor: pointer;
+    line-height: 1.35;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .chev {
+    font-size: 18px;
+    color: var(--blue);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  .faq-item[open] .chev { transform: rotate(180deg); }
+  .faq-item p {
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.55;
+    padding-bottom: 14px;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+  }
+
+  @media (min-width: 1024px) {
+    .faq-section { padding: 48px 0; }
+    .faq-list { max-width: 860px; margin: 0 auto; gap: 14px; }
+    .faq-item summary { font-size: 16px; padding: 16px 0; }
+    .faq-item p { font-size: 15px; }
+  }
+</style>

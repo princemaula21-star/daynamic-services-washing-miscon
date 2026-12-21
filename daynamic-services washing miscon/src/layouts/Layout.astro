@@ -1,0 +1,36 @@
+---
+import '../styles/global.css';
+import TopStrip from '../components/TopStrip.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import FloatingActions from '../components/FloatingActions.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Doorstep washing machine repair, service, AMC and installation in Bangalore by Daynamic Services. Fast 60-90 min visit, genuine spares, 30-day labor warranty.'
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <TopStrip />
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <FloatingActions />
+  </body>
+</html>

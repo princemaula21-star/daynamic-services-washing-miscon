@@ -1,0 +1,70 @@
+---
+const features = [
+  { title: 'AC Repair', desc: 'Cooling, leakage & noise fix', icon: '⚙️' },
+  { title: 'AC Deep Jet Service', desc: 'Complete wet cleaning & gas check', icon: '❄️' },
+  { title: 'Gas Refill & Spares', desc: 'Genuine parts & gas top-up', icon: '🧰' },
+  { title: 'AC AMC Plans', desc: 'Hassle-free yearly care', icon: '📋' }
+];
+---
+
+<section class="features-section">
+  <div class="container">
+    <div class="features-grid">
+      {features.map((f) => (
+        <div class="feature-card">
+          <div class="feature-icon">{f.icon}</div>
+          <h3>{f.title}</h3>
+          <p>{f.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .features-section { padding: 8px 0 24px; background: #ffffff; }
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .feature-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 14px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  }
+  .feature-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--blue-soft);
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+  .feature-card h3 {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 4px;
+    line-height: 1.25;
+  }
+  .feature-card p {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  @media (min-width: 1024px) {
+    .features-section { padding: 10px 0 34px; }
+    .features-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .feature-card { padding: 22px 18px; }
+    .feature-card h3 { font-size: 16px; }
+    .feature-card p { font-size: 14px; }
+  }
+</style>

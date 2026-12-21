@@ -1,0 +1,37 @@
+---
+import '../styles/global.css';
+import FridgeTopStrip from '../components/fridge/FridgeTopStrip.astro';
+import FridgeHeader from '../components/fridge/FridgeHeader.astro';
+import FridgeFooter from '../components/fridge/FridgeFooter.astro';
+import FridgeFloatingActions from '../components/fridge/FridgeFloatingActions.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Doorstep fridge repair, gas refill, compressor service, AMC and installation in Bangalore by Daynamic Services. Fast 60-90 min visit, genuine spares, 30-day labor warranty.'
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#163a86" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <FridgeTopStrip />
+    <FridgeHeader />
+    <main>
+      <slot />
+    </main>
+    <FridgeFooter />
+    <FridgeFloatingActions />
+  </body>
+</html>

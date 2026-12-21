@@ -1,0 +1,134 @@
+---
+const phone = '9591895588';
+const phoneTel = '+919591895588';
+const waLink = `https://wa.me/91${phone}?text=Hi%20Daynamic%20Services%2C%20I%20need%20washing%20machine%20service%20in%20Bangalore.`;
+---
+
+<div class="floating-stack">
+  <a href={waLink} target="_blank" rel="noopener" class="float-btn float-wa" aria-label="Contact on WhatsApp">
+    <span class="float-icon wa-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="#16a34a">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.8 14.02c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.02.24-3.43-.72-2.9-1.14-4.74-4.12-4.88-4.31-.14-.19-1.16-1.55-1.16-2.95 0-1.4.73-2.09 1-2.38.26-.29.58-.36.77-.36.19 0 .38.002.55.01.17.008.4-.07.63.48.24.56.8 1.96.87 2.1.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.12.57.17.28.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.67.79 1.96.93.29.14.48.22.55.34.07.12.07.68-.17 1.36Z"/>
+      </svg>
+    </span>
+    <span class="float-text">
+      <small>CONTACT ON</small>
+      <strong>WhatsApp</strong>
+    </span>
+  </a>
+
+  <a href={`tel:${phoneTel}`} class="float-btn float-call" aria-label="Click to Call">
+    <span class="float-icon call-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.4.6 3.7.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.7.1.4 0 .8-.2 1.1l-2.2 2Z" fill="#ffffff"/>
+      </svg>
+    </span>
+    <span class="float-text">
+      <small>CLICK TO CALL</small>
+      <strong>{phone}</strong>
+    </span>
+  </a>
+</div>
+
+<a href={`tel:${phoneTel}`} class="bottom-call-bar">
+  <span class="bar-icon">📞</span>
+  <span>Call Now : {phone}</span>
+</a>
+
+<style>
+  .floating-stack {
+    position: fixed;
+    right: 10px;
+    bottom: 80px;
+    z-index: 190;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .float-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px 6px 8px;
+    border-radius: 999px;
+    color: #ffffff;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.28);
+    border: 2px solid #ffffff;
+    animation: blinkPulse 1.4s infinite;
+  }
+  .float-wa { background: #22c55e; }
+  .float-call { background: var(--blue-dark); animation-delay: 0.5s; }
+
+  .float-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .wa-icon { background: #ffffff; }
+  .call-icon { background: rgba(255, 255, 255, 0.18); }
+
+  .float-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    text-align: left;
+  }
+  .float-text small {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    opacity: 0.9;
+  }
+  .float-text strong {
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .bottom-call-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 200;
+    background: var(--blue-dark);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 16px;
+    font-size: 17px;
+    font-weight: 800;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.18);
+    animation: barBlink 2s infinite;
+  }
+  .bar-icon { font-size: 18px; }
+
+  @keyframes blinkPulse {
+    0%, 100% {
+      transform: scale(1);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.28);
+    }
+    50% {
+      transform: scale(1.04);
+      box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.35), 0 10px 26px rgba(15, 23, 42, 0.35);
+    }
+  }
+  @keyframes barBlink {
+    0%, 100% { background: var(--blue-dark); }
+    50% { background: #1e4fb0; }
+  }
+
+  @media (min-width: 1024px) {
+    .floating-stack {
+      bottom: 24px;
+      right: 24px;
+    }
+    .bottom-call-bar {
+      display: none;
+    }
+  }
+</style>

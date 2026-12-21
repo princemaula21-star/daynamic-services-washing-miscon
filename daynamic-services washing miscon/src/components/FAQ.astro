@@ -1,0 +1,93 @@
+---
+const faqs = [
+  { q: 'Do you provide doorstep washing machine repair in Bangalore within 60–90 minutes?', a: 'Yes. Our technicians are strategically placed across Bangalore (Whitefield, Koramangala, HSR, Indiranagar, Electronic City, etc.) to reach your doorstep in 60–90 minutes.' },
+  { q: 'Which washing machine brands and models do you service?', a: 'We service Front Load, Top Load, Semi-Automatic, and Washer-Dryers of all major brands including IFB, LG, Samsung, Bosch, Whirlpool, Haier, Siemens, Godrej, Panasonic, and more.' },
+  { q: 'What is the visit/checking charge, and are there any hidden costs?', a: 'We follow 100% transparent fixed pricing. The technician diagnoses the issue first, shares the exact spare + labor estimate, and starts work only after your approval.' },
+  { q: 'Do you use genuine spare parts, and do parts come with a warranty?', a: 'Yes, we use 100% genuine compatible/OEM-grade spares with proper billing. Spare parts carry manufacturer/supplier warranty, and labor carries a 30-day warranty.' },
+  { q: 'What is covered under the 30-Day Labor Warranty?', a: 'If the same repaired fault recurs within 30 days due to workmanship, our technician revisits and rectifies it at zero extra labor charge.' },
+  { q: 'Can you fix major issues like PCB, drum bearing, and motor problems the same day?', a: 'Most repairs are completed on the same visit. For specialized parts (PCB/motor/bearing), we carry high-demand stock in our mobile vans.' },
+  { q: 'Do you offer Washing Machine AMC (Annual Maintenance Contract) plans?', a: 'Yes. We provide flexible 1-year, 2-year, and 3-year AMC plans covering preventive service visits, priority response, and discounted spare replacement.' },
+  { q: 'Do you handle washing machine installation, shifting, and uninstallation?', a: 'Absolutely. We handle inlet/outlet plumbing fitting, tap connection, leveling, electrical safety check, and post-install demo.' },
+  { q: 'What payment methods do you accept after service?', a: 'We accept UPI (GPay/PhonePe/Paytm), Cash, and Card/Net Banking. You get a digital invoice immediately after service.' },
+  { q: 'How can I book a washing machine service with Daynamic Services?', a: 'Simply fill the “Book Washing Service” form on this page, or tap the WhatsApp / Call Now button. Our support team confirms your slot instantly.' }
+];
+---
+
+<section id="faq" class="faq-section">
+  <div class="container">
+    <h2 class="section-title">Washing Machine Service FAQs</h2>
+    <p class="section-subtitle">
+      Frequently asked questions regarding doorstep repair visits, warranties, spare parts, AMC, and pricing in Bangalore.
+    </p>
+
+    <div class="faq-list">
+      {faqs.map((item, idx) => (
+        <details class="faq-item" open={idx === 0}>
+          <summary>
+            <span>{item.q}</span>
+            <span class="chev">⌄</span>
+          </summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-section {
+    padding: 30px 0;
+    background: #ffffff;
+  }
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .faq-item {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 4px 14px;
+  }
+  .faq-item summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    cursor: pointer;
+    line-height: 1.35;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .chev {
+    font-size: 18px;
+    color: var(--blue);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  .faq-item[open] .chev { transform: rotate(180deg); }
+  .faq-item p {
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.55;
+    padding-bottom: 14px;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+  }
+
+  @media (min-width: 1024px) {
+    .faq-section { padding: 48px 0; }
+    .faq-list {
+      max-width: 860px;
+      margin: 0 auto;
+      gap: 14px;
+    }
+    .faq-item summary { font-size: 16px; padding: 16px 0; }
+    .faq-item p { font-size: 15px; }
+  }
+</style>
